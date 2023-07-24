@@ -46,3 +46,35 @@ Note:
 2. If you do not have a kafka producer client, you can ingest it using the kafka-console-producer.sh utility by doing
 kafka-console-producer.sh --bootstrap-server [broker IP:port] --topic [topic name] < [Path and filename of JSON file]
 
+After a stream has been created in Ksql, and data produced to the kafka topic, we can now execute SQL commands to view the records. To show all created streams in Ksql,
+1. List all created streams using
+ksql> show streams;
+```
+ Stream Name         | Kafka Topic                 | Key Format | Value Format | Windowed 
+------------------------------------------------------------------------------------------
+ BOTNET              | webserver                   | DELIMITED  | DELIMITED    | false    
+ DNSQUERY            | dns-base                    | KAFKA      | JSON         | false    
+ EXAMPLE             | honey                       | DELIMITED  | DELIMITED    | false    
+ KSQL_PROCESSING_LOG | default_ksql_processing_log | KAFKA      | JSON         | false    
+------------------------------------------------------------------------------------------
+```
+
+2. To view all records for dnsquery stream
+
+ksql> select * from dnsquery; 
+```
++-----------------------------------+-----------------------------------+-----------------------------------+
+|start-time                         |dns-message                        |client-address                     |
++-----------------------------------+-----------------------------------+-----------------------------------+
+|1688299229271183                   |{QUESTION=[{NAME=www.akamai.com.}]}|192.168.0.100                      |
+|1688307751758335                   |{QUESTION=[{NAME=www.cloudflare.com|192.168.0.200                      |
+|                                   |.}]}                               |                                   |
+|1688307720400095                   |{QUESTION=[{NAME=www.amazon.com.}]}|192.168.0.100                      |
+|1688294041192363                   |{QUESTION=[{NAME=www.google.com.}]}|192.168.0.11                       |
+|1688307739486080                   |{QUESTION=[{NAME=www.akamai.com.}]}|192.168.0.200                      |
+|1688307712430112                   |{QUESTION=[{NAME=www.cloudflare.com|192.168.0.100                      |
+|                                   |.}]}                               |                                   |
+|1688299607364724                   |{QUESTION=[{NAME=www.akamai.com.}]}|192.168.0.100                      |
+Query Completed
+Query terminated 
+```
