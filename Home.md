@@ -32,4 +32,10 @@ Example of JSON array <br>
 
 To have the "timestamp" key field within JSON struct, you will define it with `chunk-header`<STRUCT<timestamp. The same rule applies, "-" hyphen is a reserved word in kafka, to use it you need back quote `` . Remember to close the bracket with >> for the struct
 
-For key "name" field inside the array, you will define it with `dns-message` STRUCT<question ARRAY<STRUCT<name VARCHAR >>> . This will extract the "name" field inside the array to be used in the kafka stream. 
+For key "name" field inside the array, you will define it with ``` `dns-message` STRUCT<question ARRAY<STRUCT<name VARCHAR >>> ```. This will extract the "name" field inside the array to be used in the kafka stream. 
+
+An example of a stream statement to create a stream with the name dnsquery
+
+```create stream dnsquery (`start-time` BIGINT, `dns-message` STRUCT<question ARRAY<STRUCT<name VARCHAR >>>, `client-address` VARCHAR) with (KAFKA_TOPIC='dns-base', VALUE_FORMAT='json');```
+
+
