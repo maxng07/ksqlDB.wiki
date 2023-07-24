@@ -78,7 +78,7 @@ ksql> select * from dnsquery;
 Query Completed
 Query terminated 
 ```
-
+<br>
 3. To beautify and trim the '{' and '[', you can use the select command with <br>
 
 ``` ksql>  select `start-time`, `dns-message`->question[1]->name, `client-address`  from dnsquery; ```
@@ -95,3 +95,5 @@ Query terminated
 |1688307712430112                   |www.cloudflare.com.                |192.168.0.100                      |
   
 ```
+
+to have it permanent, when you create a Ksql table, you can use the select statement and emit changes over to the table.
