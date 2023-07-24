@@ -78,3 +78,20 @@ ksql> select * from dnsquery;
 Query Completed
 Query terminated 
 ```
+
+3. To beautify and trim the '{' and '[', you can use the select command with <br>
+
+``` ksql>  select `start-time`, `dns-message`->question[1]->name, `client-address`  from dnsquery; ```
+
+```
++-----------------------------------+-----------------------------------+-----------------------------------+
+|start-time                         |NAME                               |client-address                     |
++-----------------------------------+-----------------------------------+-----------------------------------+
+|1688299229271183                   |www.akamai.com.                    |192.168.0.100                      |
+|1688307751758335                   |www.cloudflare.com.                |192.168.0.200                      |
+|1688307720400095                   |www.amazon.com.                    |192.168.0.100                      |
+|1688294041192363                   |www.google.com.                    |192.168.0.11                       |
+|1688307739486080                   |www.akamai.com.                    |192.168.0.200                      |
+|1688307712430112                   |www.cloudflare.com.                |192.168.0.100                      |
+  
+```
