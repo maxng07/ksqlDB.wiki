@@ -96,4 +96,6 @@ Query terminated
   
 ```
 
-to have it permanent, when you create a Ksql table, you can use the select statement and emit changes over to the table.
+to have it permanent, when you create a Ksql table, you can use the select statement and emit changes over to a materialise table.
+
+All other sql statement works for the kafka stream and materialise table.
