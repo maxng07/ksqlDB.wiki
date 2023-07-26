@@ -46,6 +46,8 @@ Note:
 2. If you do not have a kafka producer client, you can ingest it using the kafka-console-producer.sh utility by doing
 kafka-console-producer.sh --bootstrap-server [broker IP:port] --topic [topic name] < [Path and filename of JSON file]
 
+****example: kafka-console-producer.sh --bootstrap-server 192.168.1.1:9092 --topic mydns < dns.json****
+
 After a stream has been created in Ksql, and data produced to the kafka topic, we can now execute SQL commands to view the records. To show all created streams in Ksql,
 1. List all created streams using
 ksql> show streams;
